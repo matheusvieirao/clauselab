@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "count": 3,
+  "source": "Synthetic demo texts written for ClauseLab plus one attributed excerpt from CUAD v1 (The Atticus Project, Inc., CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/).",
+  "items": [
+    {
+      "id": "synthetic_northwind_supply",
+      "title": "Northwind component supply agreement — synthetic demo",
+      "text": "NORTHWIND COMPONENT SUPPLY AGREEMENT (SYNTHETIC DEMO)\n\nThis is a fictional agreement included only to demonstrate the ClauseLab review workspace. No real party, product, or transaction appears in it.\n\n1. TERM; RENEWAL. The initial term is two years and renews automatically for successive one-year periods unless either party gives at least sixty (60) days' prior written notice of non-renewal before the end of the then-current term.\n\n2. EXCLUSIVITY. During the term, Supplier shall be Buyer's sole and exclusive supplier of Widget Assemblies, and Supplier shall not sell Widget Assemblies to any competitor of Buyer in the Territory.\n\n3. NON-COMPETE. Supplier shall not, during the term and for twelve (12) months thereafter, directly or indirectly engage in any competing business that manufactures Widget Assemblies in the Territory.\n\n4. CHANGE OF CONTROL. This Agreement may be terminated by Buyer immediately upon written notice if Supplier undergoes a change of control, including a merger or the sale of all or substantially all of its assets.\n\n5. ASSIGNMENT. Neither party may assign this Agreement, whether by operation of law or otherwise, without the other party's prior written consent.\n\n6. TERMINATION FOR CONVENIENCE. Either party may terminate this Agreement for convenience at any time upon thirty (30) days' prior written notice.\n\n7. LIMITATION OF LIABILITY. Except for excluded claims, each party's aggregate liability under this Agreement shall not exceed the total fees paid or payable in the twelve (12) months preceding the claim.\n\n8. WARRANTY. Supplier warrants that the Widget Assemblies will conform to the specifications for twelve (12) months after delivery.\n\n9. MOST FAVORED NATION. If Supplier offers more favorable pricing or other terms to a third party for comparable Widget Assemblies, Supplier shall offer Buyer the same terms.\n\n10. GOVERNING LAW. This Agreement is governed by the laws of the State of New York, without regard to its conflict-of-laws principles.\n\n11. NOTICE OF NON-RENEWAL. Notice of non-renewal must be delivered at least sixty (60) days before the end of the then-current term.",
+      "kind": "synthetic",
+      "attribution": "Original synthetic text created for ClauseLab; not based on any real agreement.",
+      "note": "Contains most of the ten clause categories. Fictional only."
+    },
+    {
+      "id": "synthetic_orbit_trial",
+      "title": "Orbit analytics trial agreement — synthetic demo",
+      "text": "ORBIT ANALYTICS TRIAL AGREEMENT (SYNTHETIC DEMO)\n\nThis is a fictional agreement included only to demonstrate the ClauseLab review workspace. No real party, product, or transaction appears in it.\n\n1. USE OF SERVICE. Orbit grants Customer a limited, non-exclusive, non-transferable right to access the analytics dashboard during the trial.\n\n2. FEES. The trial is provided at no charge for thirty (30) days. Fees after the trial, if any, will be agreed separately in writing.\n\n3. NO ASSIGNMENT. Customer may not assign this trial agreement without Orbit's prior written consent.\n\n4. GOVERNING LAW. This agreement is governed by the laws of England and Wales.\n\n5. TERMINATION. Orbit may suspend access immediately if Customer violates the usage limits. Either party may end the trial by giving written notice.\n\n6. ENTIRE AGREEMENT. This trial agreement is the complete and exclusive agreement between the parties on its subject matter.\n\n7. SURVIVAL. The provisions of this section survive expiration or termination for any reason.",
+      "kind": "synthetic",
+      "attribution": "Original synthetic text created for ClauseLab; not based on any real agreement.",
+      "note": "Short ambiguous sample with negation and absent categories; fictional only."
+    },
+    {
+      "id": "cuad_excerpt_berkeley_lights",
+      "title": "CUAD excerpt — Berkeley Lights collaboration agreement (governing-law section)",
+      "text": "14.5 Governing Law; Dispute Resolution; Equitable Remedies.\n\n14.5.1 Governing Law. This Agreement will be construed and interpreted in accordance with the laws of the State of Delaware, without regard to any choice of law provision.\n\n14.5.2 Dispute Resolution. Except with respect to those disputes in which a Party seeks equitable relief pursuant to Section 14.5.3 (Equitable Remedies) or for which a Party or Person is expressly given final decision-making authority as set forth in Section 3.5 (Decision-Making), the Parties, through their Senior Officers, will make a good faith effort to settle any disputes that may arise between them with respect to this Agreement. If the Parties do not settle the matter within [***] ([***]) days after the delivery by one Party of written notice (the \"Arbitration Notice\") to the other Party involved, then the Parties will submit the matter to binding arbitration in Wilmington, Delaware. All matters so submitted to arbitration will be settled by three (3) arbitrators in accordance with the [***], or its successor (the \"[***] Rules\"). In the event of a conflict between [***] Rules and this Agreement, this Agreement shall govern. Each Party will designate an arbitrator and the Parties will cause the designated arbitrators to mutually agree upon and to designate a third arbitrator who will serve as chairperson; provided, however, that failing such agreement within [***] ([***]) days of delivery of the Arbitration Notice, the third (3rd) arbitrator will be appointed in accordance with [***] Rules within an additional [***] ([***]) days. The Parti",
+      "kind": "cuad_excerpt",
+      "attribution": "© The Atticus Project, Inc. — CUAD v1, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Excerpt from a public CUAD contract; no changes except extraction.",
+      "origin_document_id": "cuad_03a1e0f461f5359c",
+      "origin_title": "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+      "note": "Excerpt only: characters 192784–194384 of the CUAD context. Starts at the 14.5 Governing Law heading. See data/manifests/cuad_provenance.json and THIRD_PARTY_NOTICES.md for source and attribution."
+    }
+  ]
+}
