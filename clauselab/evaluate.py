@@ -1,0 +1,358 @@
+"""Reproducible evaluation harness for the frozen ClauseLab split.
+
+Example (only run eval after the predictor is frozen):
+    python -m clauselab.evaluate --split eval --predictor baseline --out-prefix reports/baseline_eval
+    python -m clauselab.evaluate --split dev --predictor baseline --out-prefix reports/baseline_dev
+
+The split manifest is authoritative: the script re-parses the raw CUAD, checks
+that the derived records match the committed manifest hash/split/labels, and
+fails loudly if anything diverged. It never reads eval to fit a predictor.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import time
+from pathlib import Path
+from typing import Any
+
+from .baseline import BaselinePredictor
+from .categories import Category, load_categories
+from .dataset import (
+    ContractRecord,
+    assign_splits,
+    check_manifest,
+    load_raw_cuad,
+    parse_contracts,
+)
+from .metrics import EvalRow, compute_metrics
+from .paths import PROJECT_ROOT
+from .predictions import Prediction, abstention
+from .validation import validate_prediction
+
+
+def load_split_records(
+    raw_path: Path, categories_path: Path, manifest_path: Path, split: str
+) -> tuple[tuple[Category, ...], dict[str, Any], list[ContractRecord]]:
+    categories = load_categories(categories_path)
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if manifest.get("categories") != [c.id for c in categories]:
+        raise ValueError("Manifest categories do not equal config/categories.json order")
+    raw = load_raw_cuad(raw_path)
+    records = parse_contracts(raw, categories)
+    records = assign_splits(
+        records, seed=manifest["split_seed"], eval_fraction=manifest["eval_fraction"]
+    )
+    check_manifest(records, manifest)
+    selected = sorted((r for r in records if r.split == split), key=lambda r: r.document_id)
+    print(
+        f"Loaded {len(records)} contracts; split={split}: {len(selected)} contracts; "
+        f"{len(selected) * len(categories)} contract-category items",
+        file=sys.stderr,
+    )
+    return categories, manifest, selected
+
+
+def run_predictor(
+    records: list[ContractRecord], categories: tuple[Category, ...], predictor: Any
+) -> tuple[list[EvalRow], int]:
+    rows: list[EvalRow] = []
+    invalid_count = 0
+    for record in records:
+        for category in categories:
+            started = time.perf_counter()
+            raw_prediction: Prediction = predictor.predict(record.text, category)
+            latency_ms = (time.perf_counter() - started) * 1000.0
+            if raw_prediction.category_id != category.id:
+                raise ValueError(
+                    f"predictor returned category {raw_prediction.category_id}, expected {category.id}"
+                )
+            errors = validate_prediction(record.text, raw_prediction)
+            final = raw_prediction
+            error_tuple: tuple[str, ...] = ()
+            if errors:
+                invalid_count += 1
+                error_tuple = tuple(errors)
+                message = "Validation gate rejected prediction: " + "; ".join(errors[:2])
+                final = abstention(
+                    category.id,
+                    message[:800],
+                    confidence=raw_prediction.confidence,
+                    validation_rejected=True,
+                    predictor=getattr(predictor, "name", "unknown"),
+                    source_present=raw_prediction.present,
+                )
+            gold = record.labels[category.id]
+            rows.append(
+                EvalRow(
+                    document_id=record.document_id,
+                    category_id=category.id,
+                    gold_present=gold.present,
+                    gold_spans=tuple((e.start, e.end) for e in gold.evidence),
+                    prediction=final,
+                    latency_ms=latency_ms,
+                    validation_errors=error_tuple,
+                    pre_validation_present=raw_prediction.present,
+                )
+            )
+    return rows, invalid_count
+
+
+def _fmt(value: float | None, digits: int = 3) -> str:
+    return "n/a" if value is None else f"{value:.{digits}f}"
+
+
+def _fmt_int(n: int) -> str:
+    return f"{n:,}"
+
+
+def render_markdown(report: dict[str, Any]) -> str:
+    metrics = report["metrics"]
+    micro, macro, per = metrics["micro"], metrics["macro"], metrics["per_category"]
+    cats = report["categories"]
+    lines: list[str] = []
+    lines.append("# ClauseLab baseline evaluation")
+    lines.append("")
+    lines.append(
+        f"**Predictor:** `{report['predictor']['name']}` version `{report['predictor']['version']}` · "
+        f"**Split:** `{report['split']}` · **Contracts:** {report['contracts']} · "
+        f"**Categories:** {len(cats)} · **Items:** {_fmt_int(report['items'])}"
+    )
+    lines.append("")
+    pred_name = Path(report["artifacts"]["predictions"]).name
+    metrics_name = Path(report["artifacts"]["metrics_json"]).name
+    lines.append(
+        "Generated by the reproducible evaluation harness. Raw evidence: "
+        f"[`{pred_name}`]({pred_name}); "
+        f"machine-readable metrics: [`{metrics_name}`]({metrics_name})."
+    )
+    lines.append("")
+    lines.append("Command:")
+    lines.append("")
+    lines.append("```powershell")
+    lines.append(report["command"])
+    lines.append("```")
+    lines.append("")
+    lines.append("## Headline metrics")
+    lines.append("")
+    lines.append("| Metric | Micro | Macro (10 categories) |")
+    lines.append("|---|---:|---:|")
+    for label, key in [
+        ("Items", "items"),
+        ("Gold positives", "gold_positive"),
+        ("Gold negatives", "gold_negative"),
+        ("Answered", "answered"),
+        ("Abstentions", "abstentions"),
+        ("Abstention rate", "abstention_rate"),
+        ("True positives (TP)", "tp"),
+        ("False positives (FP)", "fp"),
+        ("False negatives (FN)", "fn"),
+        ("True negatives (TN)", "tn"),
+        ("Precision", "precision"),
+        ("Recall", "recall"),
+        ("F1", "f1"),
+        ("False-positive rate (FP / (FP+TN))", "false_positive_rate"),
+        ("Evidence hit rate (any overlap / predicted positive)", "evidence_hit_rate"),
+        ("Exact-boundary hit rate", "exact_boundary_hit_rate"),
+        ("Unsupported citation rate (1 - evidence hit rate)", "unsupported_citation_rate"),
+    ]:
+        mv, av = micro.get(key), macro.get(key)
+        mv_s = _fmt_int(mv) if isinstance(mv, int) else _fmt(mv)
+        av_s = _fmt_int(av) if isinstance(av, int) else _fmt(av)
+        lines.append(f"| {label} | {mv_s} | {av_s} |")
+    lines.append("")
+    lines.append(
+        f"Micro counts: **TP {micro['tp']} · FP {micro['fp']} · FN {micro['fn']} · TN {micro['tn']} · "
+        f"abstentions {micro['abstentions']}** (gold-positive abstentions: {micro['abstain_gold_positive']}; "
+        f"gold-negative abstentions: {micro['abstain_gold_negative']}). Abstentions are excluded from the "
+        "presence confusion matrix and reported separately; they are never counted as negatives."
+    )
+    lines.append("")
+    lines.append(
+        f"Validation gate: **{micro['validation_rejections_any']}** rejected submissions; "
+        f"invalid citation rate = **{_fmt(micro['invalid_citation_rate'])}** "
+        f"({micro['invalid_citation_count']}/{micro['positive_submissions']} positive submissions)."
+    )
+    lines.append("")
+    lat = micro["latency_ms"]
+    lines.append(
+        f"Latency (predictor only, measured client-side, milliseconds): total {lat['total']}, "
+        f"mean {lat['mean']}, p50 {lat['p50']}, p95 {lat['p95']}, max {lat['max']}. "
+        f"Cost (USD): {report['cost_usd']:.2f}; tokens: none (deterministic baseline)."
+    )
+    lines.append("")
+    lines.append("## Per category")
+    lines.append("")
+    lines.append(
+        "| Category | Gold pos | Pred pos | TP | FP | FN | TN | Abstain | Precision | Recall | F1 | FPR | Evidence hit | Exact hit | Unsupported |"
+    )
+    lines.append("|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
+    for c in cats:
+        cid = c["id"]
+        m = per[cid]
+        lines.append(
+            f"| {c['name']} (`{cid}`) | {m['gold_positive']} | {m['predicted_positive']} | {m['tp']} | {m['fp']} | "
+            f"{m['fn']} | {m['tn']} | {m['abstentions']} | {_fmt(m['precision'])} | {_fmt(m['recall'])} | "
+            f"{_fmt(m['f1'])} | {_fmt(m['false_positive_rate'])} | {_fmt(m['evidence_hit_rate'])} | "
+            f"{_fmt(m['exact_boundary_hit_rate'])} | {_fmt(m['unsupported_citation_rate'])} |"
+        )
+    lines.append("")
+    lines.append("## How to read these numbers")
+    lines.append("")
+    lines.append(
+        "- **Answering vs abstaining.** `Answered = items - abstentions`. Presence precision/recall/F1 use only answered items. Abstentions and their gold class are shown separately. No abstention is counted as a negative."
+    )
+    lines.append(
+        "- **Evidence hit** = at least one predicted span overlaps a gold span (half-open character intervals: `max(start) < min(end)`). Denominator is every answered positive prediction, so false positives count in the denominator."
+    )
+    lines.append(
+        "- **Exact-boundary hit** = at least one predicted `(start,end)` equals a gold `(start,end)` exactly. Denominator is the same as evidence hit."
+    )
+    lines.append(
+        "- **Unsupported citation rate** = 1 - evidence hit rate: positive predictions with no overlap to a gold span. It is not the same as invalid quote rate."
+    )
+    lines.append(
+        "- **Invalid citation rate** = share of positive submissions rejected by validation for a missing, out-of-range or non-identical quote. Rejected submissions become abstentions (fail closed). It is 0 for this baseline because spans are sliced directly from the source."
+    )
+    lines.append(
+        "- **False-positive rate** = FP/(FP+TN) among answered gold negatives. It is a negative-class rate, not precision."
+    )
+    lines.append(
+        "- **Macro** = unweighted mean over categories of the per-category value; **micro** = sum counts across categories then divide. `n/a` marks undefined ratios (zero denominator) and is excluded from the macro average."
+    )
+    lines.append(
+        "- Detailed metric definitions and the split protocol: [`docs/evaluation.md`](../docs/evaluation.md). Data card: [`docs/data.md`](../docs/data.md)."
+    )
+    lines.append("")
+    lines.append(
+        "> Research/portfolio demo; not legal advice. CUAD is a 2021 benchmark and may be in LLM pretraining. "
+        "Numbers describe only this selected subset and frozen split; no universal-accuracy, legal-correctness or generalization claim is made."
+    )
+    lines.append("")
+    return "\n".join(lines)
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--split", choices=["dev", "eval"], default="eval")
+    parser.add_argument("--predictor", choices=["baseline"], default="baseline")
+    parser.add_argument("--raw", type=Path, default=PROJECT_ROOT / "data" / "raw" / "CUADv1.json")
+    parser.add_argument(
+        "--categories", type=Path, default=PROJECT_ROOT / "config" / "categories.json"
+    )
+    parser.add_argument(
+        "--manifest", type=Path, default=PROJECT_ROOT / "data" / "manifests" / "split_manifest.json"
+    )
+    parser.add_argument(
+        "--out-prefix",
+        default=None,
+        help="e.g. reports/baseline_eval (default: reports/baseline_[split])",
+    )
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    if not args.raw.exists():
+        print(f"Raw CUAD not found: {args.raw}. Run scripts/fetch_cuad.py first.", file=sys.stderr)
+        return 2
+    out_prefix = (
+        Path(args.out_prefix)
+        if args.out_prefix
+        else PROJECT_ROOT / "reports" / f"baseline_{args.split}"
+    )
+    if not out_prefix.is_absolute():
+        out_prefix = (PROJECT_ROOT / out_prefix).resolve()
+    out_prefix.parent.mkdir(parents=True, exist_ok=True)
+    prefix_json = str(out_prefix) + ".json"
+    prefix_md = str(out_prefix) + ".md"
+    prefix_pred = str(out_prefix) + "_predictions.jsonl"
+
+    categories, manifest, records = load_split_records(
+        args.raw, args.categories, args.manifest, args.split
+    )
+    predictor = BaselinePredictor()
+    started = time.perf_counter()
+    rows, invalid_count = run_predictor(records, categories, predictor)
+    wall_seconds = time.perf_counter() - started
+    metrics = compute_metrics(rows, [c.id for c in categories])
+
+    def rel(path_str: str) -> str:
+        try:
+            return Path(path_str).resolve().relative_to(PROJECT_ROOT.resolve()).as_posix()
+        except ValueError:
+            return path_str
+
+    command = (
+        "python -m clauselab.evaluate --split "
+        + args.split
+        + " --predictor baseline "
+        + "--out-prefix "
+        + Path(args.out_prefix or f"reports/baseline_{args.split}").as_posix()
+    )
+    report: dict[str, Any] = {
+        "schema_version": 1,
+        "artifact": f"clauselab_{args.predictor}_evaluation",
+        "dataset": "CUAD v1 (selected 10-category subset)",
+        "split": args.split,
+        "contracts": len(records),
+        "categories": [
+            {"id": c.id, "name": c.name, "cuad_label": c.cuad_label} for c in categories
+        ],
+        "items": len(rows),
+        "predictor": {
+            "name": predictor.name,
+            "version": predictor.version,
+            "description": predictor.config.description,
+        },
+        "manifest": {
+            "path": rel(str(args.manifest)),
+            "split_seed": manifest["split_seed"],
+            "eval_fraction": manifest["eval_fraction"],
+            "split_method": manifest["split_method"],
+            "counts": manifest["counts"],
+        },
+        "command": command,
+        "artifacts": {
+            "metrics_json": rel(prefix_json),
+            "report_markdown": rel(prefix_md),
+            "predictions": rel(prefix_pred),
+        },
+        "metrics": metrics,
+        "wall_seconds": round(wall_seconds, 3),
+        "cost_usd": 0.0,
+        "live_llm": "not run (no configured provider); this artifact is a deterministic baseline evaluation",
+    }
+    Path(prefix_json).write_text(
+        json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    Path(prefix_md).write_text(render_markdown(report), encoding="utf-8")
+    with Path(prefix_pred).open("w", encoding="utf-8", newline="\n") as handle:
+        for row in rows:
+            handle.write(json.dumps(row.as_dict(), ensure_ascii=False) + "\n")
+
+    print(
+        json.dumps(
+            {
+                "split": args.split,
+                "contracts": len(records),
+                "items": len(rows),
+                "micro_f1": metrics["micro"]["f1"],
+                "macro_f1": metrics["macro"]["f1"],
+                "precision": metrics["micro"]["precision"],
+                "recall": metrics["micro"]["recall"],
+                "abstentions": metrics["micro"]["abstentions"],
+                "invalid_validation_rejections": invalid_count,
+                "wall_seconds": round(wall_seconds, 3),
+                "artifacts": [prefix_json, prefix_md, prefix_pred],
+            },
+            indent=2,
+        )
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

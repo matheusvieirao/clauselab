@@ -1,0 +1,346 @@
+{
+  "schema_version": 1,
+  "version": "keyword-regex-v1",
+  "frozen_on": "2026-12-19",
+  "description": "Deterministic lexical baseline. Score = number of category regexes with at least one match (IGNORECASE, dot does not cross newlines). present iff score >= threshold. Thresholds were swept on dev only and frozen before the eval run.",
+  "categories": {
+    "governing_law": {
+      "threshold": 1.0,
+      "patterns": [
+        {
+          "id": "governing_law-p01",
+          "regex": "\\bgovern(?:ed|ing)?\\s+by\\b"
+        },
+        {
+          "id": "governing_law-p02",
+          "regex": "\\bgoverning\\s+law\\b"
+        },
+        {
+          "id": "governing_law-p03",
+          "regex": "\\bconstrued\\s+(?:in\\s+accordance\\s+with|under)\\b"
+        },
+        {
+          "id": "governing_law-p04",
+          "regex": "\\blaws?\\s+of\\s+(?:the\\s+)?(?:State|Commonwealth|Country|Province)\\b"
+        },
+        {
+          "id": "governing_law-p05",
+          "regex": "\\bapplicable\\s+law\\b"
+        },
+        {
+          "id": "governing_law-p06",
+          "regex": "\\bsubject\\s+to\\s+the\\s+(?:internal\\s+)?laws\\b"
+        }
+      ]
+    },
+    "anti_assignment": {
+      "threshold": 4.0,
+      "patterns": [
+        {
+          "id": "anti_assignment-p01",
+          "regex": "\\bassign(?:ed|ment|ee|or|s)?\\b"
+        },
+        {
+          "id": "anti_assignment-p02",
+          "regex": "\\btransfer(?:red|s)?\\b"
+        },
+        {
+          "id": "anti_assignment-p03",
+          "regex": "\\bsubcontract(?:ed|or|s)?\\b"
+        },
+        {
+          "id": "anti_assignment-p04",
+          "regex": "\\b(?:prior\\s+)?written\\s+consent\\b"
+        },
+        {
+          "id": "anti_assignment-p05",
+          "regex": "\\bconsent\\b"
+        },
+        {
+          "id": "anti_assignment-p06",
+          "regex": "\\b(?:shall|may|will)\\s+not\\s+(?:\\w+\\s+){0,4}(?:assign|transfer|subcontract)"
+        },
+        {
+          "id": "anti_assignment-p07",
+          "regex": "\\bneither\\s+this\\s+agreement\\s+nor\\b"
+        },
+        {
+          "id": "anti_assignment-p08",
+          "regex": "\\bassignment\\b"
+        }
+      ]
+    },
+    "change_of_control": {
+      "threshold": 2.0,
+      "patterns": [
+        {
+          "id": "change_of_control-p01",
+          "regex": "\\bchange\\s+(?:of|in)\\s+control\\b"
+        },
+        {
+          "id": "change_of_control-p02",
+          "regex": "\\bchange\\s+in\\s+(?:the\\s+)?(?:ownership|management)\\b"
+        },
+        {
+          "id": "change_of_control-p03",
+          "regex": "\\b(?:sale|transfer)\\s+of\\s+(?:all\\s+or\\s+)?substantially\\s+all\\b"
+        },
+        {
+          "id": "change_of_control-p04",
+          "regex": "\\b(?:merger|merges?|merged|consolidat\\w*|reorganiz\\w*|acquir(?:e|es|ed|ing|er)|acquisition)\\b"
+        },
+        {
+          "id": "change_of_control-p05",
+          "regex": "\\b(?:sale|transfer|disposition)\\b[^.]{0,120}\\b(?:all\\s+or\\s+)?substantially\\s+all\\b"
+        }
+      ]
+    },
+    "exclusivity": {
+      "threshold": 3.0,
+      "patterns": [
+        {
+          "id": "exclusivity-p01",
+          "regex": "(?<!non[- ])\\bexclusiv(?:e|ely|ity)\\b"
+        },
+        {
+          "id": "exclusivity-p02",
+          "regex": "\\bsole\\s+(?:and\\s+)?exclusive\\b"
+        },
+        {
+          "id": "exclusivity-p03",
+          "regex": "\\bexclusive\\s+(?:license|rights?|supplier|distributor|provider|agent|dealer)\\b"
+        },
+        {
+          "id": "exclusivity-p04",
+          "regex": "\\bshall\\s+not\\s+(?:sell|license|provide|distribute|market)\\b[^.]{0,200}\\bthird\\s+part(?:y|ies)\\b"
+        },
+        {
+          "id": "exclusivity-p05",
+          "regex": "\\bexclusive\\s+(?:field|territory|rights?|license|distributor|supplier|provider|agent|dealer)\\b"
+        }
+      ]
+    },
+    "non_compete": {
+      "threshold": 1.0,
+      "patterns": [
+        {
+          "id": "non_compete-p01",
+          "regex": "\\bnon[- ]?compet(?:e|ition|itive)\\b"
+        },
+        {
+          "id": "non_compete-p02",
+          "regex": "\\bcovenant\\s+not\\s+to\\s+compete\\b"
+        },
+        {
+          "id": "non_compete-p03",
+          "regex": "\\b(?:shall|will|may)\\s+not\\s+(?:directly\\s+or\\s+indirectly\\s+)?compete\\b"
+        },
+        {
+          "id": "non_compete-p04",
+          "regex": "\\bcompeting\\s+(?:business|product|service|enterprise|activity)s?\\b"
+        },
+        {
+          "id": "non_compete-p05",
+          "regex": "\\bengage\\s+in\\s+(?:any\\s+)?(?:business|activity)\\s+which\\s+compet"
+        },
+        {
+          "id": "non_compete-p06",
+          "regex": "\\bcompetitive\\s+(?:business|activity|enterprise|product)\\b"
+        },
+        {
+          "id": "non_compete-p07",
+          "regex": "\\bcompet(?:e|es|ed|ing|ition|itive)\\b"
+        }
+      ]
+    },
+    "cap_on_liability": {
+      "threshold": 1.0,
+      "patterns": [
+        {
+          "id": "cap_on_liability-p01",
+          "regex": "\\blimitation\\s+of\\s+liability\\b"
+        },
+        {
+          "id": "cap_on_liability-p02",
+          "regex": "\\baggregate\\s+liability\\b"
+        },
+        {
+          "id": "cap_on_liability-p03",
+          "regex": "\\bmaximum\\s+(?:aggregate\\s+)?liability\\b"
+        },
+        {
+          "id": "cap_on_liability-p04",
+          "regex": "\\bcap\\s+on\\s+liability\\b"
+        },
+        {
+          "id": "cap_on_liability-p05",
+          "regex": "\\bliability\\s+(?:of\\s+[^.]+?\\s+)?(?:shall|will|is|are)\\s+(?:in\\s+no\\s+event\\s+)?(?:exceed|limited|be\\s+limited)\\b"
+        },
+        {
+          "id": "cap_on_liability-p06",
+          "regex": "\\bshall\\s+not\\s+(?:be\\s+)?(?:liable|exceed)\\b[^.]{0,120}\\b(?:excess\\s+of|exceeding|amount|sum)\\b"
+        },
+        {
+          "id": "cap_on_liability-p07",
+          "regex": "\\bliability\\s+(?:shall|will)\\s+not\\s+exceed\\b"
+        },
+        {
+          "id": "cap_on_liability-p08",
+          "regex": "\\bmaximum\\s+amount\\b"
+        }
+      ]
+    },
+    "termination_for_convenience": {
+      "threshold": 1.0,
+      "patterns": [
+        {
+          "id": "termination_for_convenience-p01",
+          "regex": "\\bterminat(?:e|ed|es|ion)\\b[^.]{0,100}\\b(?:for\\s+convenience|without\\s+cause|for\\s+any\\s+reason|at\\s+any\\s+time)\\b"
+        },
+        {
+          "id": "termination_for_convenience-p02",
+          "regex": "\\b(?:for\\s+convenience|without\\s+cause)\\b"
+        },
+        {
+          "id": "termination_for_convenience-p03",
+          "regex": "\\btermination\\s+for\\s+convenience\\b"
+        },
+        {
+          "id": "termination_for_convenience-p04",
+          "regex": "\\b(?:at\\s+any\\s+time|for\\s+any\\s+reason)\\b[^.]{0,100}\\bterminat"
+        },
+        {
+          "id": "termination_for_convenience-p05",
+          "regex": "\\bterminat\\w*\\b[^.]{0,100}\\bupon\\s+(?:\\d+|thirty|sixty|ninety)\\s*\\(?\\d*\\)?\\s*days?[\\u2019\\x27]?\\s*(?:prior\\s+)?(?:written\\s+)?notice\\b"
+        }
+      ]
+    },
+    "notice_period_to_terminate_renewal": {
+      "threshold": 4.0,
+      "patterns": [
+        {
+          "id": "notice_period_to_terminate_renewal-p01",
+          "regex": "\\bnotice\\s+of\\s+(?:non[- ]?renewal|intention\\s+not\\s+to\\s+renew)\\b"
+        },
+        {
+          "id": "notice_period_to_terminate_renewal-p02",
+          "regex": "\\bnon[- ]?renewal\\b"
+        },
+        {
+          "id": "notice_period_to_terminate_renewal-p03",
+          "regex": "\\b(?:shall|will)\\s+not\\s+(?:be\\s+)?renew(?:ed)?\\b"
+        },
+        {
+          "id": "notice_period_to_terminate_renewal-p04",
+          "regex": "\\brenew(?:al|ed|s)?\\b"
+        },
+        {
+          "id": "notice_period_to_terminate_renewal-p05",
+          "regex": "\\bnotice\\b"
+        },
+        {
+          "id": "notice_period_to_terminate_renewal-p06",
+          "regex": "\\bautomatically\\s+renew\\w*\\b"
+        },
+        {
+          "id": "notice_period_to_terminate_renewal-p07",
+          "regex": "\\brenewal\\s+term\\b"
+        },
+        {
+          "id": "notice_period_to_terminate_renewal-p08",
+          "regex": "\\b(?:automatically\\s+(?:renew|extend)|automatic\\s+renewal|successive\\s+(?:\\w+\\s+)?(?:term|period|renewal))\\b"
+        },
+        {
+          "id": "notice_period_to_terminate_renewal-p09",
+          "regex": "\\bnotice\\s+(?:of\\s+)?(?:termination|nonrenewal|intent\\s+not\\s+to\\s+renew)\\b"
+        },
+        {
+          "id": "notice_period_to_terminate_renewal-p10",
+          "regex": "\\b(?:renew\\w*|extended\\s+term|initial\\s+term)\\b[^.]{0,200}\\b(?:terminate|termination|notice)\\b"
+        },
+        {
+          "id": "notice_period_to_terminate_renewal-p11",
+          "regex": "\\b(?:renew|renewal)\\b[^.]{0,150}\\b(?:\\d+|thirty|sixty|ninety)\\s*(?:\\(\\d+\\)\\s*)?(?:days?|months?|years?)\\b"
+        },
+        {
+          "id": "notice_period_to_terminate_renewal-p12",
+          "regex": "\\b(?:\\d+|thirty|sixty|ninety)\\s*(?:\\(\\d+\\)\\s*)?(?:days?|months?|years?)\\b[^.]{0,150}\\b(?:renew|renewal)\\b"
+        }
+      ]
+    },
+    "most_favored_nation": {
+      "threshold": 1.0,
+      "patterns": [
+        {
+          "id": "most_favored_nation-p01",
+          "regex": "\\bmost\\s+favou?red\\s+(?:nation|customer|licensee|status|treatment|terms)\\b"
+        },
+        {
+          "id": "most_favored_nation-p02",
+          "regex": "\\bmost[- ]favou?red\\b"
+        },
+        {
+          "id": "most_favored_nation-p03",
+          "regex": "\\bMFN\\b"
+        },
+        {
+          "id": "most_favored_nation-p04",
+          "regex": "\\bno\\s+less\\s+favou?rable\\b"
+        },
+        {
+          "id": "most_favored_nation-p05",
+          "regex": "\\bmore\\s+favou?rable\\b[^.]{0,150}\\bthird\\s+part(?:y|ies)\\b"
+        }
+      ]
+    },
+    "warranty_duration": {
+      "threshold": 3.0,
+      "patterns": [
+        {
+          "id": "warranty_duration-p01",
+          "regex": "\\bwarrant(?:y|ies|ed)\\b[^.]{0,200}\\b(?:\\d+|one|two|three|six|twelve|eighteen|thirty|sixty|ninety)\\s*(?:\\(\\d+\\)\\s*)?(?:days?|months?|years?)\\b"
+        },
+        {
+          "id": "warranty_duration-p02",
+          "regex": "\\b(?:\\d+|one|two|three|six|twelve|eighteen|thirty|sixty|ninety)\\s*(?:\\(\\d+\\)\\s*)?(?:days?|months?|years?)\\b[^.]{0,120}\\bwarrant(?:y|ies|ed)\\b"
+        },
+        {
+          "id": "warranty_duration-p03",
+          "regex": "\\bwarranty\\s+period\\b"
+        },
+        {
+          "id": "warranty_duration-p04",
+          "regex": "\\bwarrant(?:y|ies)\\b"
+        },
+        {
+          "id": "warranty_duration-p05",
+          "regex": "\\bwarrant(?:y|ies)\\b[^.]{0,150}\\b(?:expire|expiry|expiration|survive|survives|continue)\\b"
+        },
+        {
+          "id": "warranty_duration-p06",
+          "regex": "\\b(?:expire|expiry|expiration|survive|survives|continue)\\b[^.]{0,100}\\bwarrant(?:y|ies)\\b"
+        },
+        {
+          "id": "warranty_duration-p07",
+          "regex": "\\bwarrant\\w*\\b.{0,500}?\\b(?:\\d+|one|two|three|six|twelve|eighteen|thirty|sixty|ninety)\\s*(?:\\(\\d+\\)\\s*)?(?:days?|months?|years?)\\b"
+        },
+        {
+          "id": "warranty_duration-p08",
+          "regex": "\\bwarrant\\w*\\b.{0,120}?\\bfor\\s+a\\s+period\\s+of\\b"
+        },
+        {
+          "id": "warranty_duration-p09",
+          "regex": "\\bwarrant\\w*\\b.{0,120}?\\b(?:days?|months?|years?)\\b"
+        },
+        {
+          "id": "warranty_duration-p10",
+          "regex": "\\bwarranty\\s+term\\b"
+        },
+        {
+          "id": "warranty_duration-p11",
+          "regex": "\\bperiod\\s+of\\s+(?:the\\s+)?warranty\\b"
+        }
+      ]
+    }
+  }
+}
