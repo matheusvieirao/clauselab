@@ -1,0 +1,87 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: clauselab-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    name: Python lint and tests (offline)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements.lock
+      - name: Install pinned Python dependencies
+        run: python -m pip install -r requirements.lock
+      - name: Install project without dependencies
+        run: python -m pip install -e . --no-deps
+      - name: Ruff lint
+        run: python -m ruff check .
+      - name: Ruff format check
+        run: python -m ruff format --check .
+      - name: Pytest (no network, no API key)
+        run: python -m pytest -q
+
+  web:
+    name: Frontend tests and build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+  evaluation:
+    name: Baseline evaluation artifacts (no live LLM)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements.lock
+      - run: python -m pip install -r requirements.lock
+      - run: python -m pip install -e . --no-deps
+      - name: Fetch the official CUAD data and verify checksums
+        run: python scripts/fetch_cuad.py
+      - name: Verify frozen split manifest and stats
+        run: python scripts/build_manifest.py --check
+      - name: Run deterministic baseline on the frozen eval split
+        run: python -m clauselab.evaluate --split eval --predictor baseline --out-prefix reports/ci_baseline_eval
+      - name: Check committed core metrics still match the fresh report
+        run: |
+          python - <<'PY'
+          import json
+          fresh = json.load(open('reports/ci_baseline_eval.json'))
+          committed = json.load(open('reports/baseline_eval.json'))
+          for key in ('tp', 'fp', 'fn', 'tn', 'abstentions'):
+              assert fresh['metrics']['micro'][key] == committed['metrics']['micro'][key], key
+          assert round(fresh['metrics']['micro']['f1'], 6) == round(committed['metrics']['micro']['f1'], 6)
+          assert round(fresh['metrics']['macro']['f1'], 6) == round(committed['metrics']['macro']['f1'], 6)
+          print('core metrics match committed baseline report')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: clauselab-ci-evaluation
+          path: reports/ci_baseline_eval*

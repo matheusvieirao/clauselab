@@ -1,0 +1,18 @@
+services:
+  clauselab:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      CLAUSELAB_DB_PATH: /data/clauselab.db
+      CLAUSELAB_DATA_DIR: /app/data
+    volumes:
+      - clauselab_data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  clauselab_data:

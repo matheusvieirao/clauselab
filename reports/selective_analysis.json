@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "source": "reports/baseline_eval_predictions.jsonl (frozen baseline eval, 1490 items)",
+  "note": "Baseline confidence is a deterministic logistic transform of score minus threshold, NOT a trained calibrated probability. This is an empirical selective-prediction view after the single eval run; no predictor was changed.",
+  "n": 1490,
+  "overall_error_rate_1_accuracy": 0.1711,
+  "brier_score_for_present_probability": 0.1327,
+  "expected_calibration_error_6_equal_style_bins_weighted": 0.0667,
+  "coverage_thresholds": [
+    {
+      "min_confidence": 0.0,
+      "covered": 1490,
+      "coverage": 1.0,
+      "errors": 255,
+      "error_rate": 0.1711,
+      "accuracy": 0.8289
+    },
+    {
+      "min_confidence": 0.5,
+      "covered": 639,
+      "coverage": 0.4289,
+      "errors": 160,
+      "error_rate": 0.2504,
+      "accuracy": 0.7496
+    },
+    {
+      "min_confidence": 0.7,
+      "covered": 409,
+      "coverage": 0.2745,
+      "errors": 65,
+      "error_rate": 0.1589,
+      "accuracy": 0.8411
+    },
+    {
+      "min_confidence": 0.8,
+      "covered": 217,
+      "coverage": 0.1456,
+      "errors": 10,
+      "error_rate": 0.0461,
+      "accuracy": 0.9539
+    },
+    {
+      "min_confidence": 0.9,
+      "covered": 106,
+      "coverage": 0.0711,
+      "errors": 2,
+      "error_rate": 0.0189,
+      "accuracy": 0.9811
+    },
+    {
+      "min_confidence": 0.95,
+      "covered": 106,
+      "coverage": 0.0711,
+      "errors": 2,
+      "error_rate": 0.0189,
+      "accuracy": 0.9811
+    }
+  ],
+  "reliability_bins": [
+    {
+      "confidence_low_inclusive": 0.0,
+      "confidence_high_exclusive": 0.1,
+      "items": 159,
+      "mean_confidence": 0.0417,
+      "observed_gold_positive_rate": 0.0189,
+      "gap_confidence_minus_observed": 0.0228,
+      "among_these_errors": 3
+    },
+    {
+      "confidence_low_inclusive": 0.1,
+      "confidence_high_exclusive": 0.3,
+      "items": 692,
+      "mean_confidence": 0.2272,
+      "observed_gold_positive_rate": 0.1329,
+      "gap_confidence_minus_observed": 0.0942,
+      "among_these_errors": 92
+    },
+    {
+      "confidence_low_inclusive": 0.5,
+      "confidence_high_exclusive": 0.7,
+      "items": 230,
+      "mean_confidence": 0.5,
+      "observed_gold_positive_rate": 0.587,
+      "gap_confidence_minus_observed": -0.087,
+      "among_these_errors": 95
+    },
+    {
+      "confidence_low_inclusive": 0.7,
+      "confidence_high_exclusive": 0.85,
+      "items": 192,
+      "mean_confidence": 0.7311,
+      "observed_gold_positive_rate": 0.7135,
+      "gap_confidence_minus_observed": 0.0175,
+      "among_these_errors": 55
+    },
+    {
+      "confidence_low_inclusive": 0.85,
+      "confidence_high_exclusive": 1.0,
+      "items": 217,
+      "mean_confidence": 0.9209,
+      "observed_gold_positive_rate": 0.9539,
+      "gap_confidence_minus_observed": -0.033,
+      "among_these_errors": 10
+    }
+  ],
+  "interpretation": "Higher confidence is associated with lower decision error at the top end (top ~7% coverage: 1.9% error) and the mid/high reliability bins are roughly close to observed frequencies. The low bins are overconfident; 0.3-0.5 is empty because of the discrete score. The heuristic confidence is not a safe probability and does not model uncertainty from distribution shift."
+}

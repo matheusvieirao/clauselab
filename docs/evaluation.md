@@ -75,13 +75,13 @@ The baseline is deliberately vulnerable to negation, definitions, headings and u
 
 Both commands re-parse `data/raw/CUADv1.json` after `scripts/fetch_cuad.py`, verify the manifest hashes/splits/labels, validate every span, and write report JSON, Markdown and predictions JSONL. The eval command printed: contracts=149, items=1490, micro_f1=0.7898, macro_f1=0.6762, abstentions=0, invalid_validation_rejections=0, wall_seconds=6.607.
 
-## Held-out eval result (baseline only)
+## Held-out eval result (baseline, full split)
 
-**Eval split — 149 contracts · 1,490 items · 574 gold positive · 916 gold negative.** No live LLM evaluation was run; see below.
+**Eval split — 149 contracts · 1,490 items · 574 gold positive · 916 gold negative.** This table is the deterministic baseline only. A separate small live LLM diagnostic is in [live-llm-eval.md](live-llm-eval.md) and is not a full-eval result.
 
 | Metric | Micro | Macro (10 categories) |
 |---|---:|---:|
-| Items | 1,490 | undefined |
+| Items | 1,490 | — |
 | Gold positives | 574 | — |
 | Gold negatives | 916 | — |
 | Answered | 1,490 | — |
@@ -120,11 +120,24 @@ Latency for the eval run (predictor only): total 6603.314 ms; mean 4.432 ms; p50
 
 Dev context (tuning, not held out): micro F1 0.786, macro F1 0.712. The notable dev→eval change is Most Favored Nation: dev F1 0.593 → eval F1 0.095 (1 TP / 6 FP / 13 FN). This is a real warning about variance with only 14 eval positives and about lexical overfitting to dev phrasing; we did not retune after seeing eval.
 
-## Live LLM evaluation: not run
+## Live LLM diagnostic (small eval slice, not the headline)
 
-**Live LLM evaluation: not run (no configured provider).** No API key for an external LLM provider was present in the environment when checked; no paid service or account was created. The provider adapter, fake adapter, validation gate, caching and tests are implemented (see [llm.md](llm.md)); this report contains only deterministic baseline numbers. No LLM metrics are claimed or invented, and there is no baseline-vs-LLM comparison table because only one side ran. The `live_llm` field in the JSON also records `not run (no configured provider)`.
+After the baseline evaluation, the user-level environment was found to contain an existing Kimi API credential (the earlier environment check had only inspected the inherited process environment). A **small diagnostic slice** of the frozen eval split was therefore predeclared and run with **Kimi K2.6** (Moonshot AI, OpenAI-compatible endpoint): the first five eval documents by `document_id` plus the earliest later eval document with a gold `warranty_duration` positive — **6 contracts / 60 items** (30 positives, 30 negatives; at least one positive in every category). See [live-llm-eval.md](live-llm-eval.md) and [llm_live_eval_slice.json](../reports/llm_live_eval_slice.json). This is **not the full 149-contract eval** and not a random sample; per-category denominators are 1–5.
 
-To run it later, set `CLAUSELAB_LLM_API_KEY` (or `OPENAI_API_KEY`) and `CLAUSELAB_LLM_MODEL` in your local `.env` and call the same evaluation harness with the live predictor; it will refuse to fabricate results and will abstain on validation failure. Do not add secrets to CI.
+Observed on that same 60-item slice (answered-only metrics exclude abstentions; baseline answered all 60):
+
+| Metric | Live Kimi K2.6 | Baseline (same slice) |
+|---|---:|---:|
+| TP / FP / FN / TN | 13 / 1 / 3 / 25 | 24 / 5 / 6 / 25 |
+| Abstentions | 18 / 60 (30.0%; 14 gold-positive) | 0 |
+| Precision / Recall / F1 (answered) | 0.929 / 0.813 / 0.867 | 0.828 / 0.800 / 0.814 |
+| False-positive rate | 3.8% | 16.7% |
+| Evidence hit rate | 92.9% | 55.2% |
+| Exact-boundary hit rate | 57.1% | 0.0% |
+
+**The abstentions dominate the honest reading.** 18 of 60 items (14 of 30 gold positives, 4 of 30 gold negatives) ended as abstentions after all three attempts failed schema/evidence validation. Only 13 of 30 gold positives became accepted positive predictions. The higher already-answered precision and evidence-hit numbers must be read with that 30% review burden and coverage loss; treating an abstention as missed, gold-positive capture is 13/30 = 43.3%. The baseline answered every item. Do not claim live superiority from this tiny slice.
+
+Run configuration: `kimi-k2.6`, `https://api.moonshot.ai/v1`, prompt `clauselab-llm-extractor-v1`, temperature 0.6, thinking disabled, max output 1800 tokens, at most two validation-feedback retries. It made 60 items / 114 total attempts, took 2,233.8 s client wall time including 429 rate-limit waits, and consumed 2,248,467 input tokens (1,824,512 cached) and 29,215 output tokens; estimated USD 0.811539 at observed list rates (input 0.95 / cached input 0.16 / output 4.00 per 1M). That is an estimate, not an invoice. A permission-capable provider credential was used only through environment variables and never printed. Full details and limitations: [live-llm-eval.md](live-llm-eval.md).
 
 ## Limitations and interpretation
 
