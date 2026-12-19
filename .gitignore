@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node
+web/node_modules/
+web/dist/
+node_modules/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Local data: raw CUAD and derived text stay out of Git.
+data/*
+!data/manifests/
+!data/manifests/**
+!data/samples/
+!data/samples/**
+
+# Local state, caches and logs
+data/cache/
+data/processed/
+data/raw/
+var/
+*.sqlite3
+*.db
+*.log
+
+# Scratch / OS / editor
+_scratch/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=80"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clauselab"
+version = "0.1.0"
+description = "Evidence-first contract-clause review and evaluation harness on CUAD."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Matheus Vieira"}]
+dependencies = [
+  "fastapi==0.168.3",
+  "pydantic==2.14.4",
+  "sqlalchemy==2.1.10",
+  "httpx==0.29.0",
+  "uvicorn==0.58.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest==9.2.0",
+  "ruff==0.17.8",
+]
+
+[project.scripts]
+clauselab = "clauselab.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["clauselab*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]

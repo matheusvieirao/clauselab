@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "dataset": "CUAD v1",
+  "source_repository": "https://github.com/The-Atticus-Project/cuad",
+  "source_commit": "67faa0e6023b04fcaae6cc09497ab00e5d63a2a2",
+  "download_url": "https://raw.githubusercontent.com/The-Atticus-Project/cuad/67faa0e6023b04fcaae6cc09497ab00e5d63a2a2/data.zip",
+  "retrieved_at_utc": "2026-12-19T15:39:03Z",
+  "archive": {
+    "path": "data/raw/data.zip",
+    "bytes": 18309308,
+    "sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a"
+  },
+  "json": {
+    "path": "data/raw/CUADv1.json",
+    "bytes": 40128638,
+    "sha256": "ed0b77d85bdf4014d7495800e8e4a70565b48ee6f8a2e5dca9cf8655dbf10eae"
+  },
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "evidence_url": "https://www.atticusprojectai.org/legal/",
+    "evidence_observed_on": "2026-12-19",
+    "evidence_note": "The official Atticus Project legal page pairs CUAD with a CC BY 4.0 link; the dataset page displays a CC BY 4.0 badge."
+  },
+  "attribution": "The Atticus Project, Inc. — CUAD v1, licensed CC BY 4.0",
+  "reuse_note": "ClauseLab code is MIT. CUAD data and annotations remain under CC BY 4.0 and are not relicensed."
+}

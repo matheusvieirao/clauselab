@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "dataset": "CUAD v1",
+  "frozen_on": "2026-12-19",
+  "notes": "Frozen category contract for ClauseLab. The CUAD label must match the suffix of the dataset qa id exactly. Do not edit after the eval run without recording a new evaluation.",
+  "categories": [
+    {
+      "id": "governing_law",
+      "name": "Governing Law",
+      "cuad_label": "Governing Law",
+      "definition": "Which state/country's law governs the interpretation of the contract?",
+      "answer_format": "Name of a US State / non-US Province, Country",
+      "selection_rationale": "High-frequency, concrete and legally central; the phrasing varies a lot across contracts."
+    },
+    {
+      "id": "anti_assignment",
+      "name": "Anti-Assignment",
+      "cuad_label": "Anti-Assignment",
+      "definition": "Is consent or notice required of a party if the contract is assigned to a third party?",
+      "answer_format": "Yes/No",
+      "selection_rationale": "Common negotiating point; requires reading consent or notice language rather than one exact phrase."
+    },
+    {
+      "id": "change_of_control",
+      "name": "Change of Control",
+      "cuad_label": "Change Of Control",
+      "definition": "Does one party have the right to terminate or is consent or notice required of the counterparty if such party undergoes a change of control, such as a merger, stock sale, transfer of all or substantially all of its assets or business, or assignment by operation of law?",
+      "answer_format": "Yes/No",
+      "selection_rationale": "Frequent M&A-adjacent term and a useful lexical trap: merger language can appear without a change-of-control right."
+    },
+    {
+      "id": "exclusivity",
+      "name": "Exclusivity",
+      "cuad_label": "Exclusivity",
+      "definition": "Is there an exclusive dealing commitment with the counterparty? This includes a commitment to procure all requirements from one party of certain technology, goods, or services, a prohibition on licensing or selling technology, goods, or services to third parties, or a prohibition on collaborating or working with other parties, whether during or after the contract.",
+      "answer_format": "Yes/No",
+      "selection_rationale": "Yes/no commercial commitment with a common negation trap (non-exclusive wording)."
+    },
+    {
+      "id": "non_compete",
+      "name": "Non-Compete",
+      "cuad_label": "Non-Compete",
+      "definition": "Is there a restriction on the ability of a party to compete with the counterparty or operate in a certain geography or business or technology sector?",
+      "answer_format": "Yes/No",
+      "selection_rationale": "Legally salient restriction with varied natural-language phrasing and many negatives."
+    },
+    {
+      "id": "cap_on_liability",
+      "name": "Cap on Liability",
+      "cuad_label": "Cap On Liability",
+      "definition": "Does the contract include a cap on liability upon the breach of a party's obligation? This includes a time limitation for the counterparty to bring claims or a maximum amount for recovery.",
+      "answer_format": "Yes/No",
+      "selection_rationale": "Key commercial risk term; tests whether the harness finds limitation-of-liability language rather than a literal word."
+    },
+    {
+      "id": "termination_for_convenience",
+      "name": "Termination for Convenience",
+      "cuad_label": "Termination For Convenience",
+      "definition": "Can a party terminate this contract without cause (solely by giving a notice and allowing a waiting period to expire)?",
+      "answer_format": "Yes/No",
+      "selection_rationale": "Frequent, outcome-relevant right; often expressed as 'without cause' or unilateral notice rather than 'for convenience'."
+    },
+    {
+      "id": "notice_period_to_terminate_renewal",
+      "name": "Notice Period to Terminate Renewal",
+      "cuad_label": "Notice Period To Terminate Renewal",
+      "definition": "What is the notice period required to terminate renewal?",
+      "answer_format": "Number of days/months/year(s)",
+      "selection_rationale": "Narrow but concrete timing question that requires linking a notice with renewal (a harder lexical baseline)."
+    },
+    {
+      "id": "most_favored_nation",
+      "name": "Most Favored Nation",
+      "cuad_label": "Most Favored Nation",
+      "definition": "Is there a clause that if a third party gets better terms on the licensing or sale of technology/goods/services described in the contract, the buyer of such technology/goods/services under the contract shall be entitled to those better terms?",
+      "answer_format": "Yes/No",
+      "selection_rationale": "Rare, high-specificity clause; tests the limits of a lexical baseline and small-positive-class reporting."
+    },
+    {
+      "id": "warranty_duration",
+      "name": "Warranty Duration",
+      "cuad_label": "Warranty Duration",
+      "definition": "What is the duration of any warranty against defects or errors in technology, products, or services provided under the contract?",
+      "answer_format": "Number of months or years",
+      "selection_rationale": "Concrete duration question and a lower-prevalence category; a good source of ambiguous numeric spans."
+    }
+  ]
+}

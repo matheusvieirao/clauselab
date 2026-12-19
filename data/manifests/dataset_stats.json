@@ -1,0 +1,647 @@
+{
+  "schema_version": 1,
+  "dataset": "CUAD v1",
+  "raw": {
+    "top_level_keys": [
+      "data",
+      "version"
+    ],
+    "version": "aok_v1.0",
+    "documents": 510,
+    "paragraphs_per_document": [
+      1
+    ],
+    "questions_per_document": [
+      41
+    ],
+    "qa_pairs": 20910,
+    "is_impossible_true": 14208,
+    "qas_with_answers": 6702,
+    "answer_spans": 13823,
+    "answer_span_mismatches": 0,
+    "answer_span_check": "text[answer_start:answer_start+len(text)] == text for every answer",
+    "answer_span_mismatch_examples": [],
+    "unique_labels": 41,
+    "text_chars_total": 26807133,
+    "text_chars_min": 645,
+    "text_chars_max": 338211
+  },
+  "split": {
+    "seed": 20261219,
+    "eval_fraction": 0.3,
+    "documents": 510,
+    "dev_documents": 361,
+    "eval_documents": 149,
+    "families": 459,
+    "dev_families": 322,
+    "eval_families": 137,
+    "family_overlap": 0
+  },
+  "selected_categories": [
+    {
+      "id": "governing_law",
+      "name": "Governing Law",
+      "cuad_label": "Governing Law",
+      "definition": "Which state/country's law governs the interpretation of the contract?",
+      "answer_format": "Name of a US State / non-US Province, Country",
+      "selection_rationale": "High-frequency, concrete and legally central; the phrasing varies a lot across contracts.",
+      "all": {
+        "positive_documents": 437,
+        "negative_documents": 73,
+        "answer_spans": 464
+      },
+      "dev": {
+        "positive_documents": 303,
+        "negative_documents": 58,
+        "answer_spans": 321
+      },
+      "eval": {
+        "positive_documents": 134,
+        "negative_documents": 15,
+        "answer_spans": 143
+      }
+    },
+    {
+      "id": "anti_assignment",
+      "name": "Anti-Assignment",
+      "cuad_label": "Anti-Assignment",
+      "definition": "Is consent or notice required of a party if the contract is assigned to a third party?",
+      "answer_format": "Yes/No",
+      "selection_rationale": "Common negotiating point; requires reading consent or notice language rather than one exact phrase.",
+      "all": {
+        "positive_documents": 374,
+        "negative_documents": 136,
+        "answer_spans": 654
+      },
+      "dev": {
+        "positive_documents": 261,
+        "negative_documents": 100,
+        "answer_spans": 457
+      },
+      "eval": {
+        "positive_documents": 113,
+        "negative_documents": 36,
+        "answer_spans": 197
+      }
+    },
+    {
+      "id": "change_of_control",
+      "name": "Change of Control",
+      "cuad_label": "Change Of Control",
+      "definition": "Does one party have the right to terminate or is consent or notice required of the counterparty if such party undergoes a change of control, such as a merger, stock sale, transfer of all or substantially all of its assets or business, or assignment by operation of law?",
+      "answer_format": "Yes/No",
+      "selection_rationale": "Frequent M&A-adjacent term and a useful lexical trap: merger language can appear without a change-of-control right.",
+      "all": {
+        "positive_documents": 121,
+        "negative_documents": 389,
+        "answer_spans": 253
+      },
+      "dev": {
+        "positive_documents": 88,
+        "negative_documents": 273,
+        "answer_spans": 171
+      },
+      "eval": {
+        "positive_documents": 33,
+        "negative_documents": 116,
+        "answer_spans": 82
+      }
+    },
+    {
+      "id": "exclusivity",
+      "name": "Exclusivity",
+      "cuad_label": "Exclusivity",
+      "definition": "Is there an exclusive dealing commitment with the counterparty? This includes a commitment to procure all requirements from one party of certain technology, goods, or services, a prohibition on licensing or selling technology, goods, or services to third parties, or a prohibition on collaborating or working with other parties, whether during or after the contract.",
+      "answer_format": "Yes/No",
+      "selection_rationale": "Yes/no commercial commitment with a common negation trap (non-exclusive wording).",
+      "all": {
+        "positive_documents": 180,
+        "negative_documents": 330,
+        "answer_spans": 410
+      },
+      "dev": {
+        "positive_documents": 123,
+        "negative_documents": 238,
+        "answer_spans": 280
+      },
+      "eval": {
+        "positive_documents": 57,
+        "negative_documents": 92,
+        "answer_spans": 130
+      }
+    },
+    {
+      "id": "non_compete",
+      "name": "Non-Compete",
+      "cuad_label": "Non-Compete",
+      "definition": "Is there a restriction on the ability of a party to compete with the counterparty or operate in a certain geography or business or technology sector?",
+      "answer_format": "Yes/No",
+      "selection_rationale": "Legally salient restriction with varied natural-language phrasing and many negatives.",
+      "all": {
+        "positive_documents": 119,
+        "negative_documents": 391,
+        "answer_spans": 259
+      },
+      "dev": {
+        "positive_documents": 83,
+        "negative_documents": 278,
+        "answer_spans": 182
+      },
+      "eval": {
+        "positive_documents": 36,
+        "negative_documents": 113,
+        "answer_spans": 77
+      }
+    },
+    {
+      "id": "cap_on_liability",
+      "name": "Cap on Liability",
+      "cuad_label": "Cap On Liability",
+      "definition": "Does the contract include a cap on liability upon the breach of a party's obligation? This includes a time limitation for the counterparty to bring claims or a maximum amount for recovery.",
+      "answer_format": "Yes/No",
+      "selection_rationale": "Key commercial risk term; tests whether the harness finds limitation-of-liability language rather than a literal word.",
+      "all": {
+        "positive_documents": 275,
+        "negative_documents": 235,
+        "answer_spans": 672
+      },
+      "dev": {
+        "positive_documents": 192,
+        "negative_documents": 169,
+        "answer_spans": 450
+      },
+      "eval": {
+        "positive_documents": 83,
+        "negative_documents": 66,
+        "answer_spans": 222
+      }
+    },
+    {
+      "id": "termination_for_convenience",
+      "name": "Termination for Convenience",
+      "cuad_label": "Termination For Convenience",
+      "definition": "Can a party terminate this contract without cause (solely by giving a notice and allowing a waiting period to expire)?",
+      "answer_format": "Yes/No",
+      "selection_rationale": "Frequent, outcome-relevant right; often expressed as 'without cause' or unilateral notice rather than 'for convenience'.",
+      "all": {
+        "positive_documents": 183,
+        "negative_documents": 327,
+        "answer_spans": 246
+      },
+      "dev": {
+        "positive_documents": 130,
+        "negative_documents": 231,
+        "answer_spans": 172
+      },
+      "eval": {
+        "positive_documents": 53,
+        "negative_documents": 96,
+        "answer_spans": 74
+      }
+    },
+    {
+      "id": "notice_period_to_terminate_renewal",
+      "name": "Notice Period to Terminate Renewal",
+      "cuad_label": "Notice Period To Terminate Renewal",
+      "definition": "What is the notice period required to terminate renewal?",
+      "answer_format": "Number of days/months/year(s)",
+      "selection_rationale": "Narrow but concrete timing question that requires linking a notice with renewal (a harder lexical baseline).",
+      "all": {
+        "positive_documents": 111,
+        "negative_documents": 399,
+        "answer_spans": 122
+      },
+      "dev": {
+        "positive_documents": 80,
+        "negative_documents": 281,
+        "answer_spans": 87
+      },
+      "eval": {
+        "positive_documents": 31,
+        "negative_documents": 118,
+        "answer_spans": 35
+      }
+    },
+    {
+      "id": "most_favored_nation",
+      "name": "Most Favored Nation",
+      "cuad_label": "Most Favored Nation",
+      "definition": "Is there a clause that if a third party gets better terms on the licensing or sale of technology/goods/services described in the contract, the buyer of such technology/goods/services under the contract shall be entitled to those better terms?",
+      "answer_format": "Yes/No",
+      "selection_rationale": "Rare, high-specificity clause; tests the limits of a lexical baseline and small-positive-class reporting.",
+      "all": {
+        "positive_documents": 28,
+        "negative_documents": 482,
+        "answer_spans": 38
+      },
+      "dev": {
+        "positive_documents": 14,
+        "negative_documents": 347,
+        "answer_spans": 21
+      },
+      "eval": {
+        "positive_documents": 14,
+        "negative_documents": 135,
+        "answer_spans": 17
+      }
+    },
+    {
+      "id": "warranty_duration",
+      "name": "Warranty Duration",
+      "cuad_label": "Warranty Duration",
+      "definition": "What is the duration of any warranty against defects or errors in technology, products, or services provided under the contract?",
+      "answer_format": "Number of months or years",
+      "selection_rationale": "Concrete duration question and a lower-prevalence category; a good source of ambiguous numeric spans.",
+      "all": {
+        "positive_documents": 75,
+        "negative_documents": 435,
+        "answer_spans": 176
+      },
+      "dev": {
+        "positive_documents": 55,
+        "negative_documents": 306,
+        "answer_spans": 145
+      },
+      "eval": {
+        "positive_documents": 20,
+        "negative_documents": 129,
+        "answer_spans": 31
+      }
+    }
+  ],
+  "all_categories": [
+    {
+      "cuad_label": "Document Name",
+      "selected": false,
+      "category_id": null,
+      "positive_documents": 510,
+      "negative_documents": 0,
+      "answer_spans": 521,
+      "reason": "administrative metadata (contract title), not a substantive clause"
+    },
+    {
+      "cuad_label": "Parties",
+      "selected": false,
+      "category_id": null,
+      "positive_documents": 509,
+      "negative_documents": 1,
+      "answer_spans": 2554,
+      "reason": "administrative metadata (party names), not a substantive obligation"
+    },
+    {
+      "cuad_label": "Agreement Date",
+      "selected": false,
+      "category_id": null,
+      "positive_documents": 470,
+      "negative_documents": 40,
+      "answer_spans": 476,
+      "reason": "administrative metadata (signing date)"
+    },
+    {
+      "cuad_label": "Governing Law",
+      "selected": true,
+      "category_id": "governing_law",
+      "positive_documents": 437,
+      "negative_documents": 73,
+      "answer_spans": 464,
+      "reason": "High-frequency, concrete and legally central; the phrasing varies a lot across contracts."
+    },
+    {
+      "cuad_label": "Expiration Date",
+      "selected": false,
+      "category_id": null,
+      "positive_documents": 413,
+      "negative_documents": 97,
+      "answer_spans": 467,
+      "reason": "administrative duration metadata; notification timing is covered by the chosen renewal-notice category"
+    },
+    {
+      "cuad_label": "Effective Date",
+      "selected": false,
+      "category_id": null,
+      "positive_documents": 390,
+      "negative_documents": 120,
+      "answer_spans": 447,
+      "reason": "administrative metadata (effective date)"
+    },
+    {
+      "cuad_label": "Anti-Assignment",
+      "selected": true,
+      "category_id": "anti_assignment",
+      "positive_documents": 374,
+      "negative_documents": 136,
+      "answer_spans": 654,
+      "reason": "Common negotiating point; requires reading consent or notice language rather than one exact phrase."
+    },
+    {
+      "cuad_label": "Cap On Liability",
+      "selected": true,
+      "category_id": "cap_on_liability",
+      "positive_documents": 275,
+      "negative_documents": 235,
+      "answer_spans": 672,
+      "reason": "Key commercial risk term; tests whether the harness finds limitation-of-liability language rather than a literal word."
+    },
+    {
+      "cuad_label": "License Grant",
+      "selected": false,
+      "category_id": null,
+      "positive_documents": 255,
+      "negative_documents": 255,
+      "answer_spans": 777,
+      "reason": "very broad licensing category (255 positives); would dominate and overlap licensing subtopics"
+    },
+    {
+      "cuad_label": "Audit Rights",
+      "selected": false,
+      "category_id": null,
+      "positive_documents": 214,
+      "negative_documents": 296,
+      "answer_spans": 643,
+      "reason": "omitted: distinct but lower priority for the chosen commercial-terms review set"
+    },
+    {
+      "cuad_label": "Termination For Convenience",
+      "selected": true,
+      "category_id": "termination_for_convenience",
+      "positive_documents": 183,
+      "negative_documents": 327,
+      "answer_spans": 246,
+      "reason": "Frequent, outcome-relevant right; often expressed as 'without cause' or unilateral notice rather than 'for convenience'."
+    },
+    {
+      "cuad_label": "Post-Termination Services",
+      "selected": false,
+      "category_id": null,
+      "positive_documents": 182,
+      "negative_documents": 328,
+      "answer_spans": 450,
+      "reason": "omitted: overlaps the termination cluster already represented"
+    },
+    {
+      "cuad_label": "Exclusivity",
+      "selected": true,
+      "category_id": "exclusivity",
+      "positive_documents": 180,
+      "negative_documents": 330,
+      "answer_spans": 410,
+      "reason": "Yes/no commercial commitment with a common negation trap (non-exclusive wording)."
+    },
+    {
+      "cuad_label": "Renewal Term",
+      "selected": false,
+      "category_id": null,
+      "positive_documents": 176,
+      "negative_documents": 334,
+      "answer_spans": 210,
+      "reason": "overlaps the chosen Notice Period To Terminate Renewal category; kept one renewal-related category"
+    },
+    {
+      "cuad_label": "Insurance",
+      "selected": false,
+      "category_id": null,
+      "positive_documents": 166,
+      "negative_documents": 344,
+      "answer_spans": 560,
+      "reason": "omitted: operational requirement rather than the negotiation focus of this demo"
+    },
+    {
+      "cuad_label": "Revenue/Profit Sharing",
+      "selected": false,
+      "category_id": null,
+      "positive_documents": 166,
+      "negative_documents": 344,
+      "answer_spans": 418,
+      "reason": "omitted: financial-economics category, lower priority for this clause-review scope"
+    },
+    {
+      "cuad_label": "Minimum Commitment",
+      "selected": false,
+      "category_id": null,
+      "positive_documents": 165,
+      "negative_documents": 345,
+      "answer_spans": 424,
+      "reason": "omitted: ordering-commitment category; left out for balance with broader commercial terms"
+    },
+    {
+      "cuad_label": "Non-Transferable License",
+      "selected": false,
+      "category_id": null,
+      "positive_documents": 138,
+      "negative_documents": 372,
+      "answer_spans": 298,
+      "reason": "licensing subtopic; overlaps the omitted licensing cluster"
+    },
+    {
+      "cuad_label": "Ip Ownership Assignment",
+      "selected": false,
+      "category_id": null,
+      "positive_documents": 124,
+      "negative_documents": 386,
+      "answer_spans": 318,
+      "reason": "important but broad IP-ownership category; left for a separate IP-focused expansion"
+    },
+    {
+      "cuad_label": "Change Of Control",
+      "selected": true,
+      "category_id": "change_of_control",
+      "positive_documents": 121,
+      "negative_documents": 389,
+      "answer_spans": 253,
+      "reason": "Frequent M&A-adjacent term and a useful lexical trap: merger language can appear without a change-of-control right."
+    },
+    {
+      "cuad_label": "Non-Compete",
+      "selected": true,
+      "category_id": "non_compete",
+      "positive_documents": 119,
+      "negative_documents": 391,
+      "answer_spans": 259,
+      "reason": "Legally salient restriction with varied natural-language phrasing and many negatives."
+    },
+    {
+      "cuad_label": "Notice Period To Terminate Renewal",
+      "selected": true,
+      "category_id": "notice_period_to_terminate_renewal",
+      "positive_documents": 111,
+      "negative_documents": 399,
+      "answer_spans": 122,
+      "reason": "Narrow but concrete timing question that requires linking a notice with renewal (a harder lexical baseline)."
+    },
+    {
+      "cuad_label": "Uncapped Liability",
+      "selected": false,
+      "category_id": null,
+      "positive_documents": 111,
+      "negative_documents": 399,
+      "answer_spans": 167,
+      "reason": "the complement of chosen Cap On Liability; including both would duplicate one risk area"
+    },
+    {
+      "cuad_label": "Covenant Not To Sue",
+      "selected": false,
+      "category_id": null,
+      "positive_documents": 100,
+      "negative_documents": 410,
+      "answer_spans": 173,
+      "reason": "omitted: narrower litigation-related concept (100/510)"
+    },
+    {
+      "cuad_label": "Rofr/Rofo/Rofn",
+      "selected": false,
+      "category_id": null,
+      "positive_documents": 85,
+      "negative_documents": 425,
+      "answer_spans": 367,
+      "reason": "omitted: several related right-of-first-refusal variants make this label noisy; deferred"
+    },
+    {
+      "cuad_label": "Volume Restriction",
+      "selected": false,
+      "category_id": null,
+      "positive_documents": 82,
+      "negative_documents": 428,
+      "answer_spans": 171,
+      "reason": "omitted: overlaps Minimum Commitment and is rarer"
+    },
+    {
+      "cuad_label": "Competitive Restriction Exception",
+      "selected": false,
+      "category_id": null,
+      "positive_documents": 76,
+      "negative_documents": 434,
+      "answer_spans": 125,
+      "reason": "a carveout that only makes sense alongside a restriction; the core restrictions were selected instead"
+    },
+    {
+      "cuad_label": "Warranty Duration",
+      "selected": true,
+      "category_id": "warranty_duration",
+      "positive_documents": 75,
+      "negative_documents": 435,
+      "answer_spans": 176,
+      "reason": "Concrete duration question and a lower-prevalence category; a good source of ambiguous numeric spans."
+    },
+    {
+      "cuad_label": "Irrevocable Or Perpetual License",
+      "selected": false,
+      "category_id": null,
+      "positive_documents": 70,
+      "negative_documents": 440,
+      "answer_spans": 165,
+      "reason": "licensing subtopic omitted for balance"
+    },
+    {
+      "cuad_label": "Liquidated Damages",
+      "selected": false,
+      "category_id": null,
+      "positive_documents": 61,
+      "negative_documents": 449,
+      "answer_spans": 121,
+      "reason": "omitted: narrow remedies category with annotation subtlety"
+    },
+    {
+      "cuad_label": "Affiliate License-Licensee",
+      "selected": false,
+      "category_id": null,
+      "positive_documents": 59,
+      "negative_documents": 451,
+      "answer_spans": 115,
+      "reason": "licensing subtopic with only 59 positive contracts"
+    },
+    {
+      "cuad_label": "No-Solicit Of Employees",
+      "selected": false,
+      "category_id": null,
+      "positive_documents": 59,
+      "negative_documents": 451,
+      "answer_spans": 91,
+      "reason": "substantive restriction omitted to keep the set balanced (59/510 positive contracts)"
+    },
+    {
+      "cuad_label": "Joint Ip Ownership",
+      "selected": false,
+      "category_id": null,
+      "positive_documents": 46,
+      "negative_documents": 464,
+      "answer_spans": 115,
+      "reason": "narrow IP-ownership subtopic with 46 positive contracts"
+    },
+    {
+      "cuad_label": "Non-Disparagement",
+      "selected": false,
+      "category_id": null,
+      "positive_documents": 38,
+      "negative_documents": 472,
+      "answer_spans": 65,
+      "reason": "omitted: lower prevalence (38/510) and narrower review value"
+    },
+    {
+      "cuad_label": "No-Solicit Of Customers",
+      "selected": false,
+      "category_id": null,
+      "positive_documents": 34,
+      "negative_documents": 476,
+      "answer_spans": 58,
+      "reason": "substantive restriction omitted to keep the set balanced; overlaps Exclusivity and Non-Compete in purpose"
+    },
+    {
+      "cuad_label": "Third Party Beneficiary",
+      "selected": false,
+      "category_id": null,
+      "positive_documents": 32,
+      "negative_documents": 478,
+      "answer_spans": 39,
+      "reason": "omitted: lower prevalence (32/510)"
+    },
+    {
+      "cuad_label": "Most Favored Nation",
+      "selected": true,
+      "category_id": "most_favored_nation",
+      "positive_documents": 28,
+      "negative_documents": 482,
+      "answer_spans": 38,
+      "reason": "Rare, high-specificity clause; tests the limits of a lexical baseline and small-positive-class reporting."
+    },
+    {
+      "cuad_label": "Affiliate License-Licensor",
+      "selected": false,
+      "category_id": null,
+      "positive_documents": 23,
+      "negative_documents": 487,
+      "answer_spans": 69,
+      "reason": "licensing subtopic with only 23 positive contracts"
+    },
+    {
+      "cuad_label": "Unlimited/All-You-Can-Eat-License",
+      "selected": false,
+      "category_id": null,
+      "positive_documents": 17,
+      "negative_documents": 493,
+      "answer_spans": 32,
+      "reason": "narrow licensing subtopic with only 17 positive contracts"
+    },
+    {
+      "cuad_label": "Price Restrictions",
+      "selected": false,
+      "category_id": null,
+      "positive_documents": 15,
+      "negative_documents": 495,
+      "answer_spans": 27,
+      "reason": "omitted: only 15 positive contracts; too small for stable per-category estimates"
+    },
+    {
+      "cuad_label": "Source Code Escrow",
+      "selected": false,
+      "category_id": null,
+      "positive_documents": 13,
+      "negative_documents": 497,
+      "answer_spans": 66,
+      "reason": "only 13 positive contracts; too small for stable per-category estimates"
+    }
+  ],
+  "rejection_reason_coverage": {
+    "rejected_labels": 31,
+    "with_explicit_reason": 31
+  }
+}
