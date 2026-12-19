@@ -8,6 +8,8 @@ ClauseLab turns clause review into a transparent decision loop: a candidate labe
 
 ![ClauseLab review workspace](docs/assets/review-workspace.png)
 
+The interface uses an **evidence-docket** visual language: graphite surfaces, a technical sans-serif display face, amber signal accents, and monospaced contract excerpts with numbered evidence spans. It is intentionally distinct from the warm cream, green and serif styling of my Citewise project.
+
 ## What is in the box
 
 - **Data card and reproducible CUAD ingestion** — pinned official download, checksum provenance, exact-span validation, 10 frozen categories, deterministic family split (seed 20261219): 361 dev / 149 eval contracts.
