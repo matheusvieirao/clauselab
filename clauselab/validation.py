@@ -43,3 +43,35 @@ def validate_prediction(text: str, prediction: Prediction | PredictionPayload) -
 
 def is_valid(text: str, prediction: Prediction | PredictionPayload) -> bool:
     return not validate_prediction(text, prediction)
+
+
+def explain_validation_errors(text: str, prediction: Prediction | PredictionPayload) -> str:
+    """Human/model-readable validation feedback; never repairs the prediction.
+
+    For a quote mismatch, tells the model what its range currently selects and
+    where the same literal quote occurs (if it exists). The model must return a
+    corrected response; the harness accepts nothing automatically.
+    """
+    errors = validate_prediction(text, prediction)
+    if not errors:
+        return ""
+    details: list[str] = []
+    for i, span in enumerate(prediction.evidence):
+        if not validate_span(text, span):
+            continue
+        actual = text[span.start : span.end] if 0 <= span.start <= span.end <= len(text) else ""
+        details.append(
+            f"evidence[{i}] start={span.start}, end={span.end} selects {actual[:120]!r}; "
+            f"quote is {span.quote[:120]!r} ({len(span.quote)} chars) and the span length is {span.end - span.start}"
+        )
+        pos = text.find(span.quote)
+        if pos >= 0:
+            details.append(
+                f"the literal quote occurs at start={pos}, end={pos + len(span.quote)} "
+                "(use an exact occurrence or abstain)"
+            )
+        else:
+            details.append(
+                "the quote was not found literally in contract_text (do not paraphrase; copy exactly or abstain)"
+            )
+    return ("Evidence validation failed. " + " | ".join(details + errors))[:1500]

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": "live_eval_slice_v1",
+  "split": "eval",
+  "frozen_on": "2026-12-19",
+  "status": "frozen before the live LLM run",
+  "selection_rule": "First five documents of the frozen eval split sorted ascending by document_id, plus the earliest later eval document whose gold labels contain warranty_duration (none of the initial five do). Chosen to fit a small diagnostic run and cover all ten categories with at least one gold positive.",
+  "initial_five": [
+    "cuad_03a1e0f461f5359c",
+    "cuad_0437c16c2d1c56dc",
+    "cuad_0511073a6e7eccb8",
+    "cuad_0556ac8375017003",
+    "cuad_06394bd0cd5327dd"
+  ],
+  "coverage_completion_document": "cuad_09c2bd40f5d4808b",
+  "document_ids": [
+    "cuad_03a1e0f461f5359c",
+    "cuad_0437c16c2d1c56dc",
+    "cuad_0511073a6e7eccb8",
+    "cuad_0556ac8375017003",
+    "cuad_06394bd0cd5327dd",
+    "cuad_09c2bd40f5d4808b"
+  ],
+  "counts": {
+    "contracts": 6,
+    "items": 60,
+    "gold_positive": 30,
+    "gold_negative": 30
+  },
+  "gold_positive_by_category": {
+    "governing_law": 5,
+    "anti_assignment": 5,
+    "change_of_control": 1,
+    "exclusivity": 3,
+    "non_compete": 3,
+    "cap_on_liability": 5,
+    "termination_for_convenience": 4,
+    "notice_period_to_terminate_renewal": 2,
+    "most_favored_nation": 1,
+    "warranty_duration": 1
+  },
+  "excluded_from_slice": "All other 143 eval documents. This is a diagnostic slice, not the full eval or a random sample; do not generalize its numbers to the full split.",
+  "ids_sha256": "8e0a1767781f8409d531fcde04694d28b817751a7fbd5c2fab9bfe8cb8534cb6"
+}

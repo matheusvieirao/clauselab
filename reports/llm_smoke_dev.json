@@ -1,0 +1,183 @@
+{
+  "doc": "cuad_b90c301632887894",
+  "title": "GRIDIRONBIONUTRIENTS,INC_02_05_2020-EX-10.3-SUPPLY AGREEMENT",
+  "when": "2026-12-19",
+  "model": "kimi-k2.6",
+  "prompt_version": "clauselab-llm-extractor-v1",
+  "rows": [
+    {
+      "category": "governing_law",
+      "gold": true,
+      "present": true,
+      "abstain": false,
+      "confidence": 1.0,
+      "attempts": 2,
+      "evidence_n": 1,
+      "errors": [],
+      "secs": 0.0,
+      "usage": {
+        "input_tokens": 3760,
+        "output_tokens": 232,
+        "cached_tokens": 3072
+      },
+      "rationale": "Section 5.B contains an explicit governing law clause specifying Colorado law and Colorado state courts for disputes."
+    },
+    {
+      "category": "anti_assignment",
+      "gold": true,
+      "present": true,
+      "abstain": false,
+      "confidence": 0.95,
+      "attempts": 2,
+      "evidence_n": 1,
+      "errors": [],
+      "secs": 3.9,
+      "usage": {
+        "input_tokens": 3751,
+        "output_tokens": 196,
+        "cached_tokens": 3072
+      },
+      "rationale": "Section 5.A explicitly prohibits assignment of the agreement without written consent signed by both parties, which is an anti-assignment clause requiring consent for assignment to a third party."
+    },
+    {
+      "category": "change_of_control",
+      "gold": false,
+      "present": false,
+      "abstain": false,
+      "confidence": 0.0,
+      "attempts": 1,
+      "evidence_n": 0,
+      "errors": [],
+      "secs": 2.4,
+      "usage": {
+        "input_tokens": 1825,
+        "output_tokens": 135,
+        "cached_tokens": 1536
+      },
+      "rationale": "The contract does not contain any clause addressing change of control. Section 2 covers termination but only allows either party to terminate 'at any time prior to delivery of the Product' with no mention of merger, stock sale, asset transfer, or assignment by operation of law. Section 5.A mentions "
+    },
+    {
+      "category": "exclusivity",
+      "gold": false,
+      "present": false,
+      "abstain": false,
+      "confidence": 0.1,
+      "attempts": 1,
+      "evidence_n": 0,
+      "errors": [],
+      "secs": 27.1,
+      "usage": {
+        "input_tokens": 1834,
+        "output_tokens": 100,
+        "cached_tokens": 1536
+      },
+      "rationale": "The contract is a supply agreement for hemp biomass purchase, but contains no exclusivity provisions. There is no commitment by either party to exclusively purchase from or sell to the other, no prohibition on dealing with third parties, and no non-compete or exclusive dealing language. The agreemen"
+    },
+    {
+      "category": "non_compete",
+      "gold": false,
+      "present": false,
+      "abstain": false,
+      "confidence": 0.95,
+      "attempts": 1,
+      "evidence_n": 0,
+      "errors": [],
+      "secs": 2.4,
+      "usage": {
+        "input_tokens": 1800,
+        "output_tokens": 120
+      },
+      "rationale": "The contract is a supply agreement for hemp biomass purchase and sale. It contains provisions on products/payments, termination, indemnification, notices, entire agreement, amendment, governing law, confidentiality, and counterparts. There is no clause restricting either party from competing with th"
+    },
+    {
+      "category": "cap_on_liability",
+      "gold": false,
+      "present": false,
+      "abstain": false,
+      "confidence": 0.95,
+      "attempts": 1,
+      "evidence_n": 0,
+      "errors": [],
+      "secs": 1.9,
+      "usage": {
+        "input_tokens": 1807,
+        "output_tokens": 89,
+        "cached_tokens": 1536
+      },
+      "rationale": "The contract contains an indemnification clause (Section 3) where Gridiron agrees to indemnify Shi Farms, but there is no cap on liability provision that limits the amount of damages or sets a maximum recovery amount. There is also no time limitation for bringing claims. The indemnification clause i"
+    },
+    {
+      "category": "termination_for_convenience",
+      "gold": true,
+      "present": true,
+      "abstain": false,
+      "confidence": 1.0,
+      "attempts": 2,
+      "evidence_n": 1,
+      "errors": [],
+      "secs": 58.3,
+      "usage": {
+        "input_tokens": 3763,
+        "output_tokens": 213,
+        "cached_tokens": 3072
+      },
+      "rationale": "Section 2.A. Termination explicitly states that either party may terminate the agreement at any time prior to delivery of the Product, without requiring cause or a notice period. This is a clear termination for convenience clause."
+    },
+    {
+      "category": "notice_period_to_terminate_renewal",
+      "gold": false,
+      "present": false,
+      "abstain": false,
+      "confidence": 0.1,
+      "attempts": 1,
+      "evidence_n": 0,
+      "errors": [],
+      "secs": 2.1,
+      "usage": {
+        "input_tokens": 1795,
+        "output_tokens": 104,
+        "cached_tokens": 1536
+      },
+      "rationale": "The contract contains a termination clause (Section 2.A) that allows either party to terminate 'at any time prior to delivery of the Product,' but this is about initial termination, not termination of a renewal period. There is no mention of renewal terms, automatic renewal, or any notice period req"
+    },
+    {
+      "category": "most_favored_nation",
+      "gold": false,
+      "present": false,
+      "abstain": false,
+      "confidence": 0.0,
+      "attempts": 1,
+      "evidence_n": 0,
+      "errors": [],
+      "secs": 55.1,
+      "usage": {
+        "input_tokens": 1820,
+        "output_tokens": 100,
+        "cached_tokens": 1536
+      },
+      "rationale": "The contract contains no Most Favored Nation clause. There is no provision stating that if Shi Farms offers better terms to a third party for the sale of hemp biomass, Gridiron would be entitled to match those better terms. The agreement covers pricing ($5.00/lb), product specifications, delivery, a"
+    },
+    {
+      "category": "warranty_duration",
+      "gold": false,
+      "present": false,
+      "abstain": false,
+      "confidence": 0.95,
+      "attempts": 1,
+      "evidence_n": 0,
+      "errors": [],
+      "secs": 1.9,
+      "usage": {
+        "input_tokens": 1792,
+        "output_tokens": 86,
+        "cached_tokens": 1536
+      },
+      "rationale": "The contract contains no warranty clause against defects or errors in technology, products, or services, and therefore no warranty duration. The agreement covers hemp biomass sale with product specifications (CBD/THC content, contaminants) and includes indemnification, but no warranty against defect"
+    }
+  ],
+  "total_usage": {
+    "input_tokens": 23947,
+    "output_tokens": 1375,
+    "estimated_cost_usd": 0.028249649999999998
+  }
+}
