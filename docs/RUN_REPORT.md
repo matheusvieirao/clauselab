@@ -1,7 +1,7 @@
 # RUN_REPORT — ClauseLab final audit
 
 Date: 2026-12-19. Local repository: `C:\Users\Administrador\Documents\ClauseLab`.
-Final state: work complete, tests green, final git status clean. GitHub publication is recorded in the last section.
+Final state: work complete, tests green, final git status clean. Public repository: <https://github.com/matheusvieirao/clauselab> (main). GitHub Actions was observed after publication; details in the last sections.
 
 ## What is complete
 
@@ -35,10 +35,10 @@ Final state: work complete, tests green, final git status clean. GitHub publicat
 
 Exact reports: [docs/evaluation.md](evaluation.md), [docs/live-llm-eval.md](live-llm-eval.md), [reports/baseline_eval.json](../reports/baseline_eval.json), [reports/llm_live_eval_slice.json](../reports/llm_live_eval_slice.json), [docs/error-analysis.md](error-analysis.md), [docs/selective-prediction.md](selective-prediction.md).
 
-## What was not run, and why
+## What was not run, and post-publication checks
 
 - **Full 149-contract live LLM eval: not run.** Only the predeclared 6-contract diagnostic slice was run (60 items; 114 provider attempts). Provider rate limiting (observed 429 waits) and time/cost made the full live run impractical in this session. Live slice metrics are not a full-eval result and must not be presented as one. A prior one-dev-contract smoke (`reports/llm_smoke_dev.json`) is plumbing only, not an evaluation.
-- **GitHub Actions: not observed here before publishing.** The workflow is committed and its local equivalent commands passed. After push, check the Actions tab for the first run.
+- **GitHub Actions after publication: all three jobs succeeded** on the pushed commit `fa0a084…`: Frontend tests and build, Python lint and tests (offline), Baseline evaluation artifacts (no live LLM). The workflow has no live provider call.
 - **`docker compose up` end-to-end: not run**; `docker compose config` validated, and the same image passed a manual `docker run` health/UI check. 
 - No multi-seed repeats, no human-lawyer review, no evaluation on the other 31 CUAD labels, no live LLM calibration, no production security review or authentication testing.
 - No real secrets were printed, logged or committed; credential checks are presence-only.
@@ -52,7 +52,7 @@ Exact reports: [docs/evaluation.md](evaluation.md), [docs/live-llm-eval.md](live
 - Confidence is not calibrated. Latency for live includes provider/rate-limit waits and retries (mean ~37.2 s/item); baseline mean is ~5.8 ms on the slice. Cost is estimated from usage and official list rates, not a bill.
 - The local app has no authentication, multi-user isolation, retention policy, migrations, or hosted service. Public CUAD text is stored in local SQLite for this demo; don't paste confidential data.
 - The schema validation gate is strong but not a semantic judge: an exact quote can still be misleading (see the one live FP).
-- Docker compose was validated but not run end-to-end; GitHub CI first run pending publication.
+- Docker compose was validated but not run end-to-end. GitHub CI's first run after publication succeeded (all three jobs).
 
 ## Untested hypotheses / next three things to review first
 
@@ -64,4 +64,4 @@ Next experiments I would run (untested): definition-grounded LLM prompt on dev; 
 
 ## Final git state
 
-The final commit adds this report and the live diagnostic artifacts; `git status` is clean and `main` is pushed to the public repository. Commit SHA and repository URL are reported in the final response and in GitHub. No force-push was used.
+Repository: <https://github.com/matheusvieirao/clauselab> (public). Local `main` tracks `origin/main`; `git status` is clean. Commit `fa0a084a99cbd70bcce6ea1fe4441b492aef43d0` went through CI run 50513054603 with all three jobs successful. A later docs-only commit (if present) is at the tip of main. No force-push was used; normal git push returned 401 on POST after repo creation, so the successful push used an explicit Basic Authorization header via `git -c http.extraHeader` with the gh token read at runtime (never printed or stored).
